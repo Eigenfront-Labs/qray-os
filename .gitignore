@@ -1,0 +1,47 @@
+# Local AI drafts, planning documents and research
+/.local-docs/
+.ai/
+.ai-docs/
+ai-generated/
+[Rr]esearch/
+[Pp][Rr][Dd].*
+*[-_][Pp][Rr][Dd].*
+[Pp][Rr][Dd][-_]*
+[Rr][Oo][Aa][Dd][Mm][Aa][Pp].*
+*[-_][Rr][Oo][Aa][Dd][Mm][Aa][Pp].*
+[Rr][Oo][Aa][Dd][Mm][Aa][Pp][-_]*
+/DESCRIPTION.md
+*.draft.md
+*.ai.md
+/*name-screen-*.csv
+/cosmic-names-*.csv
+
+# Local concept exports and planning files accidentally created at the root
+/brand/concepts/
+/doc/
+/ENGINEERING_CONSTITUTION.md
+
+# Rust build products and local credentials. Keep Cargo.lock.
+target/
+*.rs.bk
+*.profraw
+*.profdata
+/coverage/
+/mutants.out*
+.cargo/credentials
+.cargo/credentials.toml
+.env
+.env.*
+!.env.example
+!.env.sample
+*.key
+*.p12
+*.pfx
+
+# Desktop and editor state
+.DS_Store
+Thumbs.db
+.idea/
+*.swp
+*.swo
+*~

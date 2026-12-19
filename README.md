@@ -1,2 +1,20 @@
-# qray-os
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/qray-os-white.svg">
+    <img src="assets/brand/qray-os.svg" width="320" alt="Qray OS">
+  </picture>
+</p>
+
+# Qray OS
+
 Qray OS is a web-first OS project built around Rust, Linux, and Servo. It aims to open each site as an isolated app with optional on-device AI.
+
+**Status** — Early design. No runnable build or installation image is available yet.
+
+The selected [wallpapers](assets/wallpapers/) are [Ember](assets/wallpapers/Ember-3840x2160.jpg) for dark mode, [Porcelain](assets/wallpapers/Porcelain-3840x2160.jpg) for light mode and [Occultation](assets/wallpapers/Occultation-3840x2160.jpg) for the lock screen.
+
+[Boot animation](assets/boot/Qray-boot.mp4) · [Static fallback](assets/boot/static.png) · [Plymouth prototype](assets/boot/plymouth/qray/)
+
+A project by [Eigenfront-Labs](https://github.com/Eigenfront-Labs).
+
+[Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md) · [MIT license](LICENSE)

@@ -1,0 +1,33 @@
+name: CI
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  repository:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check repository boundaries
+        run: bash .github/scripts/check-repository.sh
+      - name: Check whether a Rust workspace exists
+        id: workspace
+        run: |
+          if [ -f Cargo.toml ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No root Cargo.toml yet. Rust checks skipped." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Check Rust workspace
+        if: steps.workspace.outputs.present == 'true'
+        env:
+          RUSTDOCFLAGS: -D warnings
+        run: |
+          rustup show active-toolchain
+          cargo fmt --all -- --check
+          cargo clippy --workspace --all-targets --locked -- -D warnings
+          cargo test --workspace --locked
+          cargo doc --workspace --no-deps --locked

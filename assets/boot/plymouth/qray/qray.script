@@ -1,0 +1,57 @@
+# 70 frames. Finish on a static logo without delaying the boot process.
+Window.SetBackgroundTopColor(0.02745, 0.03529, 0.06275);
+Window.SetBackgroundBottomColor(0.02745, 0.03529, 0.06275);
+size = 384;
+if (Window.GetHeight() < 800) size = 256;
+if (Window.GetHeight() > 1600) size = 640;
+for (i = 0; i < 70; i++) {
+    frames[i] = Image("frame-" + i + ".png");
+}
+logo = Sprite();
+logo.SetX(Window.GetWidth() / 2 - size / 2);
+logo.SetY(Window.GetHeight() / 2 - size / 2);
+step = 0;
+fun draw_frame() {
+    if (global.step < 70) {
+        img = global.frames[global.step];
+        global.logo.SetImage(img.Scale(global.size, global.size));
+        global.step++;
+    }
+}
+Plymouth.SetRefreshFunction(draw_frame);
+
+message = Sprite();
+message.SetZ(20);
+fun show_text(text) {
+    image = Image.Text(text, 1, 1, 1);
+    if (image.GetWidth() > Window.GetWidth() - 32) {
+        w = Window.GetWidth() - 32;
+        image = image.Scale(w, image.GetHeight() * w / image.GetWidth());
+    }
+    global.message.SetImage(image);
+    global.message.SetX((Window.GetWidth() - image.GetWidth()) / 2);
+    global.message.SetY(Window.GetHeight() * 0.77);
+    global.message.SetOpacity(1);
+}
+prompting = 0;
+fun normal() {
+    global.prompting = 0;
+    global.message.SetOpacity(0);
+}
+fun password(prompt, bullets) {
+    global.prompting = 1;
+    dots = "";
+    for (i = 0; i < bullets; i++) dots = dots + "*";
+    show_text(prompt + " " + dots);
+}
+fun question(prompt, entry) {
+    global.prompting = 1;
+    show_text(prompt + " " + entry);
+}
+fun status_line(text) {
+    if (!global.prompting) show_text(text);
+}
+Plymouth.SetDisplayNormalFunction(normal);
+Plymouth.SetDisplayPasswordFunction(password);
+Plymouth.SetDisplayQuestionFunction(question);
+Plymouth.SetMessageFunction(status_line);
