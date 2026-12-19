@@ -1,0 +1,103 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Qray OS · Lock screen study</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#070913;color:#fff9f2;font:15px -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;overflow:hidden;--edge:clamp(18px,3vw,55px);--accent:#ff926b}
+#sky{position:fixed;inset:0;background:center/cover url('../../wallpapers/Occultation-3840x2160.jpg');transition:filter .6s,transform .7s}
+body[data-view=login] #sky{filter:brightness(.77);transform:scale(1.04)}
+header,footer{position:fixed;left:var(--edge);right:var(--edge);display:flex;align-items:center;justify-content:space-between}header{top:var(--edge)}footer{bottom:var(--edge)}
+header img{width:111px}.row,button{display:flex;align-items:center;justify-content:center;gap:12px}.row{font-size:14px;font-weight:500}svg{width:21px;height:21px}button{background:transparent;color:inherit;border:0;font:inherit;cursor:pointer;padding:12px 17px;border-radius:40px}button:hover{background:#ffffff17}button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.round{height:44px;width:44px;padding:0;background:#ffffff0d;border:1px solid #ffffff1f}
+main{position:absolute;left:74%;top:49%;transform:translate(-50%,-50%);width:min(48vw,710px);text-align:center}section{display:flex;flex-direction:column;align-items:center;animation:arrive .45s ease-out both}
+@keyframes arrive{from{opacity:0;transform:translateY(16px)}}
+[hidden]{display:none!important}
+#clock{font:200 clamp(82px,13vw,268px)/1.16 "Helvetica Neue",system-ui,sans-serif;letter-spacing:-.018em;padding-right:.018em;font-variant-numeric:tabular-nums}
+#date{font-size:clamp(19px,1.85vw,31px);font-weight:400;letter-spacing:-.02em}
+#open{margin-top:clamp(32px,7vh,96px);font-weight:500;font-size:15px;gap:9px;color:#eee8ed}#open svg{width:17px;color:var(--accent)}
+#open::after{content:'›';font-size:22px;font-weight:300;margin-left:2px}
+#status{font-size:14px;color:#dedde4}.glass{background:#ffffff0e;border:1px solid #ffffff24;backdrop-filter:blur(18px)}
+#avatar{border-radius:50%;width:clamp(72px,11vh,114px);aspect-ratio:1;background:url('../../wallpapers/Ember-3840x2160.jpg') center/cover;box-shadow:inset 0 0 0 1px #ffffff45,0 6px 36px #0004}
+h1{font-weight:500;font-size:clamp(26px,2.45vw,44px);letter-spacing:-.036em;margin:18px 0 7px}
+#account{gap:7px;font-size:14px;color:#d2cfdf;padding:7px 14px}
+#slots{display:flex;gap:10px;margin:30px auto 18px}
+#slots span{display:grid;place-items:center;border-radius:15px;width:49px;height:58px;background:#ffffff0c;border:1px solid #ffffff2b}
+#slots span.on:after{content:'';width:11px;height:11px;border-radius:50%;background:#fff8f0}
+#slots span.next{border-color:var(--accent);background:#ff85500d}
+#demo{background:#fff6ee;color:#17111b;font-weight:550;width:226px;height:46px}
+#demo:hover{background:#ffd4c4}
+#msg{color:#ccc9d7;font-size:14px;height:20px;margin:15px 0 0}
+#keys{display:none}#panel{position:fixed;bottom:calc(var(--edge) + 58px);right:var(--edge);padding:9px;border-radius:24px;background:#171824f5;min-width:215px}#panel button{width:100%;justify-content:flex-start}
+#notice{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);border-radius:20px;padding:11px 18px;background:#232333;white-space:nowrap}
+
+@media(max-aspect-ratio:11/10){
+#sky{background-image:url('../../wallpapers/Occultation-1440x3200.jpg');background-position:center 32%}
+main{left:50%;top:73%;width:95%}#clock{font-size:min(22vw,15vh)}#open{margin-top:1.5vh}
+body[data-view=login] main,body[data-view=done] main{top:49%}
+body[data-view=login] #sky,body[data-view=done] #sky{filter:blur(20px) brightness(.38);transform:scale(1.16)}
+header img{width:88px}#avatar{width:68px}#slots{margin:14px auto}#slots span{height:44px;width:42px}#msg{margin-top:9px}
+}
+@media(pointer:coarse) and (min-height:730px){#keys{display:grid;grid-template-columns:repeat(3,64px);gap:5px 12px;margin-top:11px}#keys button{padding:9px;background:#ffffff0c;font-size:19px}}
+@media(max-height:540px){#avatar{display:none}#clock{font-size:20vh}#open{margin-top:8px}h1{margin:0}#slots{margin:12px auto}#slots span{height:41px}#msg{margin:9px auto}body{--edge:12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body.contrast #sky{filter:brightness(.23)!important}
+@media(max-height:710px){body[data-view=login] main{max-height:calc(100dvh - 150px);overflow:auto}#keys button{padding:6px}}
+</style>
+<body data-view="locked">
+<div id="sky"></div>
+<header><img src="../../brand/qray-os-white.svg" alt="Qray OS"><div class="row" aria-label="Sample status"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M2 8Q12 0 22 8M5 12Q12 6 19 12M8 16Q12 12 16 16M12 20V19.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+ <div class="row" style="gap:6px">82% <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M2 10Q2 6 6 6H15Q19 6 19 10V14Q19 18 15 18H6Q2 18 2 14ZM22 10V14M6 10V14M10 10V14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</div></div></header>
+<main>
+<section id="locked"><div id="date"></div><time id="clock"></time><button id="open"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M4 13Q4 10 7 10H17Q20 10 20 13V18Q20 21 17 21H7Q4 21 4 18ZM7 10V8A5 5 0 0 1 17 8V10M12 14V17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+ Sign in</button></section>
+<section id="login" hidden><div id="avatar"></div><h1 id="name">Mira Chen</h1><button id="account">Switch user ⇄</button>
+<div id="slots" aria-label="Demo PIN"><span></span><span></span><span></span><span></span></div>
+<button id="demo">Try PIN 2048 <span aria-hidden="true">→</span></button><div id="msg" aria-live="polite">Demo only · Use the sample PIN</div><div id="keys"></div></section>
+<section id="done" hidden><h1 id="welcome"></h1><p>Sign-in preview complete</p><button class="glass" id="relock"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M4 13Q4 10 7 10H17Q20 10 20 13V18Q20 21 17 21H7Q4 21 4 18ZM7 10V8A5 5 0 0 1 17 8V10M12 14V17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+ Lock again</button></section>
+</main>
+<footer><div id="status"><button hidden id="back">← &nbsp; Back</button></div><div class="row">
+<button class="round" id="sound" aria-label="Mute sounds"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3ZM16 9Q19 12 16 15M19 5Q25 12 19 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+<button class="round" aria-label="Accessibility" id="access"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="4" r="2"/><path d="M4 8Q12 10 20 8M12 10V14L8 21M12 14L16 21"/></svg></button>
+<button class="round" aria-label="Power options" id="power"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M12 3V12M6 6A9 9 0 1 0 18 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button></div></footer>
+<div id="panel" class="glass" hidden></div><div id="notice" role="status" hidden></div>
+<script>
+const $=id=>document.getElementById(id), body=document.body;
+let wrong=0;let view='locked',user=0,muted=false,timer,toast,filled=0,match=true,busy=false;
+const names=['Mira Chen','Alex Rivera'];
+function time(){let now=new Date();$('date').textContent=now.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});$('clock').textContent=now.toTimeString().slice(0,5)}
+time();setInterval(time,1000)
+function play(file){if(!muted){const a=new Audio('../../sounds/cosmos/'+file+'.wav');a.volume=.55;a.play().catch(()=>{})}}
+function info(t){clearTimeout(toast);$('notice').textContent=t;$('notice').hidden=false;toast=setTimeout(()=>$('notice').hidden=true,1700)}
+function paint(){[...$('slots').children].forEach((el,i)=>el.className=i<filled?'on':i===filled?'next':'')}
+function reset(){clearTimeout(timer);filled=0;wrong=0;match=true;busy=false;paint();$('msg').textContent='Demo only · Use the sample PIN'}
+function show(next){
+ reset();$('panel').hidden=true;$(view).hidden=true;body.dataset.view=view=next;$(view).hidden=false;$('back').hidden=view!=='login';
+ if(view==='login'){$('name').textContent=names[user];$('avatar').style.backgroundImage="url('../../wallpapers/"+(user?'Porcelain':'Ember')+"-3840x2160.jpg')"}
+ if(view==='done'){$('welcome').textContent='Welcome, '+names[user].split(' ')[0];play('unlock')}
+ if(view==='locked')play('lock')
+}
+function digit(k){
+ if(busy||view!=='login')return;
+ if(k==='⌫'){if(filled)wrong&=~(1<<--filled);paint();return}
+ if(k!=='2048'[filled])wrong|=1<<filled;match=!wrong;filled++;paint();
+ if(filled===4){busy=true;timer=setTimeout(()=>{if(match)show('done');else{reset();$('msg').textContent='Try the demo PIN 2048';play('error')}},190)}
+}
+$('demo').onclick=()=>{reset();let i=0;function tick(){busy=false;digit('2048'[i++]);if(i<4){busy=true;timer=setTimeout(tick,105)}}tick()}
+$('open').onclick=()=>show('login');$('sky').onclick=()=>{if(view==='locked'&&$('panel').hidden)show('login')};
+$('back').onclick=$('relock').onclick=()=>show('locked');
+$('account').onclick=()=>{user=1-user;show('login')};
+for(let k of '123456789⌫0'){let b=document.createElement('button');b.textContent=k;b.onclick=()=>digit(k);$('keys').append(b)}
+$('sound').onclick=()=>{muted=!muted;$('sound').style.opacity=muted?.5:1;$('sound').ariaLabel=muted?'Enable sounds':'Mute sounds';info(muted?'Sounds off':'Sounds on');play('volume')};
+function menu(id,items){$(id).onclick=()=>{let p=$('panel');if(!p.hidden&&p.dataset.owner===id){p.hidden=true;return}
+ p.replaceChildren();p.dataset.owner=id;p.hidden=false;for(const [label,act] of items){let b=document.createElement('button');b.textContent=label;b.onclick=()=>{p.hidden=true;act();$(id).focus()};p.append(b)}p.firstChild.focus()}}
+menu('power',['Sleep','Restart','Shut down'].map(k=>[k,()=>info(k+' · Preview only')]))
+menu('access',[['High contrast',()=>body.classList.toggle('contrast')],['On-screen keypad',()=>{show('login');$('keys').style.cssText='display:grid;grid-template-columns:repeat(3,62px);margin-top:9px'}]])
+document.addEventListener('click',e=>{if(!e.target.closest('#power,#access,#panel'))$('panel').hidden=true})
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){if(!$('panel').hidden)$('panel').hidden=true;else if(view!=='locked')show('locked');return}
+ if(!$('panel').hidden||e.repeat||e.metaKey||e.ctrlKey||e.altKey)return;
+ if(view==='locked'&&['Enter',' '].includes(e.key)&&e.target.tagName!=='BUTTON'){e.preventDefault();show('login')}
+ else if(view==='login'&&/^[0-9]$/.test(e.key))digit(e.key)
+ else if(view==='login'&&e.key==='Backspace')digit('⌫')
+})
+</script></body></html>
