@@ -19,6 +19,8 @@ The selected 32 px cursor themes are [Qray Ink](assets/cursors/Qray-Ink/) for li
 
 [Boot animation](assets/boot/Qray-boot.mp4) · [Static fallback](assets/boot/static.png) · [Plymouth prototype](assets/boot/plymouth/qray/)
 
+[Cosmos V2 system sounds](assets/sounds/cosmos/) · [Startup](assets/sounds/cosmos/startup.wav) · [Lock](assets/sounds/cosmos/lock.wav) · [Unlock](assets/sounds/cosmos/unlock.wav)
+
 A project by [Eigenfront-Labs](https://github.com/Eigenfront-Labs).
 
 [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md) · [MIT license](LICENSE)
