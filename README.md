@@ -13,6 +13,10 @@ Qray OS is a web-first OS project built around Rust, Linux, and Servo. It aims t
 
 The selected [wallpapers](assets/wallpapers/) are [Ember](assets/wallpapers/Ember-3840x2160.jpg) for dark mode, [Porcelain](assets/wallpapers/Porcelain-3840x2160.jpg) for light mode and [Occultation](assets/wallpapers/Occultation-3840x2160.jpg) for the lock screen.
 
+[System icons](assets/icons/svg/) · [Light PNGs](assets/icons/light/) · [Dark PNGs](assets/icons/dark/)
+
+The selected 32 px cursor themes are [Qray Ink](assets/cursors/Qray-Ink/) for light mode and [Qray Porcelain](assets/cursors/Qray-Porcelain/) for dark mode.
+
 [Boot animation](assets/boot/Qray-boot.mp4) · [Static fallback](assets/boot/static.png) · [Plymouth prototype](assets/boot/plymouth/qray/)
 
 A project by [Eigenfront-Labs](https://github.com/Eigenfront-Labs).
