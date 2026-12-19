@@ -1,5 +1,7 @@
 # Local AI drafts, planning documents and research
 /.local-docs/
+# Keep screen references private even if exported to the old location.
+/assets/design/
 .ai/
 .ai-docs/
 ai-generated/

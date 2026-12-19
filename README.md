@@ -21,10 +21,6 @@ The selected 32 px cursor themes are [Qray Ink](assets/cursors/Qray-Ink/) for li
 
 [Cosmos V2 system sounds](assets/sounds/cosmos/) · [Startup](assets/sounds/cosmos/startup.wav) · [Lock](assets/sounds/cosmos/lock.wav) · [Unlock](assets/sounds/cosmos/unlock.wav)
 
-[Lock screen](assets/design/lock/desktop-lock.jpg) · [Login](assets/design/lock/desktop-login.jpg) · [Interactive prototype](assets/design/lock/index.html)
-
-Open the prototype locally and use demo PIN `2048`. Authentication and power controls are simulated.
-
 A project by [Eigenfront-Labs](https://github.com/Eigenfront-Labs).
 
 [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md) · [MIT license](LICENSE)
